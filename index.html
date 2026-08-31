@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segurança Digital - Guia Fácil para a Terceira Idade</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --font-scale: 1;
+        }
+
+        body {
+            font-size: calc(1rem * var(--font-scale));
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Direct font scaling helpers */
+        .text-size-base { font-size: calc(1rem * var(--font-scale)); }
+        .text-size-lg { font-size: calc(1.25rem * var(--font-scale)); }
+        .text-size-xl { font-size: calc(1.5rem * var(--font-scale)); }
+        .text-size-2xl { font-size: calc(1.875rem * var(--font-scale)); }
+        .text-size-3xl { font-size: calc(2.25rem * var(--font-scale)); }
+
+        /* Alto Contraste */
+        body.high-contrast {
+            background-color: #000000 !important;
+            color: #ffffff !important;
+        }
+        body.high-contrast .bg-card {
+            background-color: #121212 !important;
+            border: 2px solid #ffff00 !important;
+            color: #ffffff !important;
+        }
+        body.high-contrast button {
+            border: 2px solid #ffffff !important;
+        }
+        body.high-contrast .btn-primary {
+            background-color: #ffff00 !important;
+            color: #000000 !important;
+            font-weight: bold !important;
+        }
+        body.high-contrast .btn-secondary {
+            background-color: #00ffff !important;
+            color: #000000 !important;
+            font-weight: bold !important;
+        }
+        body.high-contrast .text-muted {
+            color: #dddddd !important;
+        }
+
+        /* Focus highlight for accessibility */
+        *:focus-visible {
+            outline: 4px solid #f59e0b !important;
+            outline-offset: 2px !important;
+        }
+
+        /* Large Touch Targets */
+        .btn-large {
+            min-height: 56px;
+            padding: 12px 24px;
+        }
+    </style>
+</head>
+<body class="bg-amber-50 text-gray-900 font-sans min-h-screen flex flex-col">
+
+    <!-- Barra Superior de Acessibilidade -->
+    <header class="bg-blue-900 text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-shield-halved text-amber-400 text-3xl" aria-hidden="true"></i>
+                <span class="font-bold text-size-xl tracking-wide">Internet Segura</span>
+            </div>
+            
+            <!-- Controles de Acessibilidade -->
+            <div class="flex items-center flex-wrap gap-2" role="region" aria-label="Ferramentas de Acessibilidade">
+                <span class="sr-only">Ajustes de Acessibilidade:</span>
+                
+                <!-- Ajuste de Texto -->
+                <button id="btn-decrease-font" onclick="changeFontSize(-0.1)" class="bg-blue-800 hover:bg-blue-700 text-white font-bold px-3 py-2 rounded-lg border border-blue-600 flex items-center gap-1 focus:ring-2" title="Diminuir tamanho do texto" aria-label="Diminuir tamanho do texto">
+                    <span class="text-sm">A-</span>
+                </button>
+                <button id="btn-increase-font" onclick="changeFontSize(0.1)" class="bg-blue-800 hover:bg-blue-700 text-white font-bold px-3 py-2 rounded-lg border border-blue-600 flex items-center gap-1 focus:ring-2" title="Aumentar tamanho do texto" aria-label="Aumentar tamanho do texto">
+                    <span class="text-xl">A+</span>
+                </button>
+
+                <!-- Alto Contraste -->
+                <button id="btn-contrast" onclick="toggleHighContrast()" class="bg-blue-800 hover:bg-blue-700 text-white font-bold px-3 py-2 rounded-lg border border-blue-600 flex items-center gap-2 focus:ring-2" title="Alternar Alto Contraste" aria-label="Alternar Alto Contraste">
+                    <i class="fa-solid fa-circle-half-stroke text-lg" aria-hidden="true"></i>
+                    <span class="hidden sm:inline">Alto Contraste</span>
+                </button>
+
+                <!-- Parar Voz -->
+                <button id="btn-stop-audio" onclick="stopSpeech()" class="bg-red-700 hover:bg-red-600 text-white font-bold px-3 py-2 rounded-lg border border-red-500 hidden flex items-center gap-1 focus:ring-2" title="Parar Leitura de Voz" aria-label="Parar Leitura de Voz">
+                    <i class="fa-solid fa-volume-xmark text-lg" aria-hidden="true"></i>
+                    <span>Parar Voz</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow max-w-5xl mx-auto w-full px-4 py-6">
+
+        <!-- Mensagem de Boas-Vindas -->
+        <section class="bg-card bg-white rounded-2xl p-6 mb-8 shadow-sm border border-amber-200">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-size-3xl font-extrabold text-blue-900 mb-2">
+                        Olá! Bem-vindo(a) ao seu Guia de Segurança
+                    </h1>
+                    <p class="text-size-lg text-gray-700">
+                        Aprenda a navegar na internet com tranquilidade, sem medo de cair em golpes. Dicas simples, claras e fáceis de entender.
+                    </p>
+                </div>
+                <button onclick="speakText('Bem vindo ao seu Guia de Segurança Digital. Aqui você aprende a navegar na internet com tranquilidade e sem medo de golpes. Escolha uma das opções abaixo para começar.')" class="btn-primary btn-large bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl flex items-center justify-center gap-3 shadow-md shrink-0 w-full md:w-auto">
+                    <i class="fa-solid fa-volume-high text-2xl" aria-hidden="true"></i>
+                    <span class="text-size-lg">Ouvir Explicação</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Navegação Principal por Abas -->
+        <nav class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8" aria-label="Navegação por seções">
+            <button onclick="switchTab('dicas')" id="tab-dicas" class="btn-tab btn-large bg-blue-700 text-white font-bold rounded-xl shadow border-2 border-blue-800 flex items-center justify-center gap-3 transition">
+                <i class="fa-solid fa-lightbulb text-2xl text-amber-300" aria-hidden="true"></i>
+                <span class="text-size-xl">1. Dicas de Segurança</span>
+            </button>
+            <button onclick="switchTab('simulador')" id="tab-simulador" class="btn-tab btn-large bg-white text-blue-900 font-bold rounded-xl shadow border-2 border-blue-200 hover:bg-blue-50 flex items-center justify-center gap-3 transition">
+                <i class="fa-solid fa-gamepad text-2xl text-emerald-600" aria-hidden="true"></i>
+                <span class="text-size-xl">2. Teste de Golpes</span>
+            </button>
+            <button onclick="switchTab('sos')" id="tab-sos" class="btn-tab btn-large bg-white text-blue-900 font-bold rounded-xl shadow border-2 border-blue-200 hover:bg-blue-50 flex items-center justify-center gap-3 transition">
+                <i class="fa-solid fa-circle-exclamation text-2xl text-red-600" aria-hidden="true"></i>
+                <span class="text-size-xl">3. Preciso de Ajuda</span>
+            </button>
+        </nav>
+
+        <!-- ABA 1: DICAS DE SEGURANÇA -->
+        <section id="sec-dicas" class="space-y-6">
+            <h2 class="text-size-2xl font-bold text-blue-900 flex items-center gap-3">
+                <i class="fa-solid fa-book-open text-amber-600" aria-hidden="true"></i>
+                <span>Principais Cuidados no Dia a Dia</span>
+            </h2>
+
+            <!-- Card Dica 1: WhatsApp -->
+            <article class="bg-card bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-emerald-100 text-emerald-700 p-3 rounded-full">
+                            <i class="fa-brands fa-whatsapp text-3xl" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-size-xl font-bold text-gray-900">Golpe do Falso Familiar no WhatsApp</h3>
+                    </div>
+                    <button onclick="speakCard(this)" class="btn-secondary bg-blue-100 text-blue-900 px-4 py-2 rounded-lg font-bold flex items-center gap-2 border border-blue-300">
+                        <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                        <span>Ouvir</span>
+                    </button>
+                </div>
+                <div class="card-content text-size-lg text-gray-800 space-y-2">
+                    <p><strong>Como funciona:</strong> Alguém manda mensagem com um número diferente usando a foto do seu filho ou neto, dizendo que mudou de número e precisa de dinheiro urgente.</p>
+                    <div class="bg-amber-100 p-4 rounded-xl border-l-4 border-amber-500 font-medium">
+                        💡 <strong>Regra de Ouro:</strong> Nunca envie dinheiro na hora! Ligue para o número antigo da pessoa para confirmar se é ela mesma.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card Dica 2: Ligações de Banco -->
+            <article class="bg-card bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-blue-100 text-blue-700 p-3 rounded-full">
+                            <i class="fa-solid fa-phone-slash text-3xl" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-size-xl font-bold text-gray-900">Falsas Ligações do Banco</h3>
+                    </div>
+                    <button onclick="speakCard(this)" class="btn-secondary bg-blue-100 text-blue-900 px-4 py-2 rounded-lg font-bold flex items-center gap-2 border border-blue-300">
+                        <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                        <span>Ouvir</span>
+                    </button>
+                </div>
+                <div class="card-content text-size-lg text-gray-800 space-y-2">
+                    <p><strong>Como funciona:</strong> Uma pessoa liga fingindo ser do seu banco, dizendo que sua conta foi invadida e pede suas senhas ou que você faça uma transferência para "cancelar" a compra.</p>
+                    <div class="bg-amber-100 p-4 rounded-xl border-l-4 border-amber-500 font-medium">
+                        💡 <strong>Regra de Ouro:</strong> O banco NUNCA liga pedindo senhas ou pedindo para você fazer um PIX. Se receber essa ligação, desligue imediatamente!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card Dica 3: Senhas Fortes -->
+            <article class="bg-card bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-purple-100 text-purple-700 p-3 rounded-full">
+                            <i class="fa-solid fa-key text-3xl" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-size-xl font-bold text-gray-900">Como Criar Senhas Seguras</h3>
+                    </div>
+                    <button onclick="speakCard(this)" class="btn-secondary bg-blue-100 text-blue-900 px-4 py-2 rounded-lg font-bold flex items-center gap-2 border border-blue-300">
+                        <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                        <span>Ouvir</span>
+                    </button>
+                </div>
+                <div class="card-content text-size-lg text-gray-800 space-y-2">
+                    <p><strong>Evite senhas fáceis:</strong> Não use sua data de nascimento, "123456" ou o próprio nome.</p>
+                    <div class="bg-amber-100 p-4 rounded-xl border-l-4 border-amber-500 font-medium">
+                        💡 <strong>Dica Fácil:</strong> Misture uma palavra simples com um número e um sinal. Exemplo: <code>Cafe100%</code> ou <code>Sol*2024</code>. Anote suas senhas em um caderno guardado em local seguro na sua casa.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card Dica 4: Links Estranhos -->
+            <article class="bg-card bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-red-100 text-red-700 p-3 rounded-full">
+                            <i class="fa-solid fa-link-slash text-3xl" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-size-xl font-bold text-gray-900">Cuidado com Links e Mensagens Estranhas</h3>
+                    </div>
+                    <button onclick="speakCard(this)" class="btn-secondary bg-blue-100 text-blue-900 px-4 py-2 rounded-lg font-bold flex items-center gap-2 border border-blue-300">
+                        <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                        <span>Ouvir</span>
+                    </button>
+                </div>
+                <div class="card-content text-size-lg text-gray-800 space-y-2">
+                    <p><strong>Como funciona:</strong> Mensagens dizendo que você ganhou um prêmio, uma promoção de correios ou cobrando uma dívida com um link azul para clicar.</p>
+                    <div class="bg-amber-100 p-4 rounded-xl border-l-4 border-amber-500 font-medium">
+                        💡 <strong>Regra de Ouro:</strong> Não clique em links enviados por pessoas desconhecidas por SMS ou WhatsApp. Na dúvida, peça ajuda a alguém de sua confiança antes de tocar na tela.
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ABA 2: SIMULADOR / TESTE DE GOLPES -->
+        <section id="sec-simulador" class="hidden space-y-6">
+            <h2 class="text-size-2xl font-bold text-blue-900 flex items-center gap-3">
+                <i class="fa-solid fa-gamepad text-emerald-600" aria-hidden="true"></i>
+                <span>Teste Prático: É Golpe ou Seguro?</span>
+            </h2>
+            <p class="text-size-lg text-gray-700">
+                Leia a mensagem simulada na tela e clique no botão correto para testar sua atenção.
+            </p>
+
+            <!-- Container do Quiz -->
+            <div class="bg-card bg-white p-6 md:p-8 rounded-2xl shadow-md border border-gray-200 text-center space-y-6">
+                <!-- Indicador de Progresso -->
+                <div class="text-size-base font-bold text-gray-500 uppercase tracking-wider" id="quiz-progress">
+                    Pergunta 1 de 3
+                </div>
+
+                <!-- Simulação de Tela de Celular -->
+                <div class="max-w-md mx-auto bg-gray-100 border-4 border-gray-400 rounded-3xl p-4 shadow-inner text-left">
+                    <div class="bg-emerald-700 text-white p-3 rounded-t-xl font-bold text-size-base flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+                        <span id="quiz-sender">Mensagem Recebida</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-b-xl shadow text-gray-800 text-size-lg my-2 font-mono" id="quiz-message">
+                        <!-- Conteúdo da mensagem injetado por JS -->
+                    </div>
+                </div>
+
+                <!-- Pergunta ao Usuário -->
+                <p class="text-size-xl font-bold text-gray-900">
+                    O que você faria ao receber essa mensagem?
+                </p>
+
+                <!-- Botões de Opção -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto">
+                    <button onclick="answerQuiz(true)" class="btn-large bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow border-2 border-red-800 flex items-center justify-center gap-2 text-size-xl">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl" aria-hidden="true"></i>
+                        <span>É um GOLPE!</span>
+                    </button>
+                    <button onclick="answerQuiz(false)" class="btn-large bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow border-2 border-emerald-800 flex items-center justify-center gap-2 text-size-xl">
+                        <i class="fa-solid fa-circle-check text-2xl" aria-hidden="true"></i>
+                        <span>É SEGURO!</span>
+                    </button>
+                </div>
+
+                <!-- Caixa de Feedback/Resultado (Oculta por padrão) -->
+                <div id="quiz-feedback" class="hidden p-6 rounded-xl text-left border-2 space-y-3">
+                    <h3 id="feedback-title" class="text-size-xl font-bold flex items-center gap-2"></h3>
+                    <p id="feedback-text" class="text-size-lg"></p>
+                    <button onclick="nextQuestion()" class="btn-primary btn-large bg-blue-800 hover:bg-blue-900 text-white font-bold rounded-xl mt-4 w-full sm:w-auto px-8">
+                        Próximo Exemplo <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 3: PRECISO DE AJUDA / SOS -->
+        <section id="sec-sos" class="hidden space-y-6">
+            <h2 class="text-size-2xl font-bold text-red-700 flex items-center gap-3">
+                <i class="fa-solid fa-circle-exclamation text-red-600" aria-hidden="true"></i>
+                <span>O que fazer se desconfiar de um Golpe?</span>
+            </h2>
+
+            <div class="bg-card bg-red-50 p-6 rounded-2xl border-2 border-red-300 space-y-6">
+                <p class="text-size-xl font-bold text-red-900">
+                    Não entre em pânico! Se você passou dados ou fez um PIX por engano, siga estes 4 passos simples imediatamente:
+                </p>
+
+                <ol class="space-y-4 text-size-lg text-gray-900">
+                    <li class="bg-white p-4 rounded-xl shadow-sm border border-red-200 flex items-start gap-4">
+                        <span class="bg-red-600 text-white font-bold rounded-full w-10 h-10 flex items-center justify-center shrink-0 text-size-xl">1</span>
+                        <div>
+                            <strong>Ligue para o seu Banco:</strong> Peça o bloqueio imediato do seu aplicativo e das suas senhas. Informe o valor digitado.
+                        </div>
+                    </li>
+                    <li class="bg-white p-4 rounded-xl shadow-sm border border-red-200 flex items-start gap-4">
+                        <span class="bg-red-600 text-white font-bold rounded-full w-10 h-10 flex items-center justify-center shrink-0 text-size-xl">2</span>
+                        <div>
+                            <strong>Avise um Familiar de Confiança:</strong> Conte o que aconteceu para seu filho, neto ou vizinho de confiança para te ajudarem.
+                        </div>
+                    </li>
+                    <li class="bg-white p-4 rounded-xl shadow-sm border border-red-200 flex items-start gap-4">
+                        <span class="bg-red-600 text-white font-bold rounded-full w-10 h-10 flex items-center justify-center shrink-0 text-size-xl">3</span>
+                        <div>
+                            <strong>Registre um Boletim de Ocorrência (B.O.):</strong> Vá até uma delegacia de polícia ou peça ajuda para fazer o boletim pela internet.
+                        </div>
+                    </li>
+                    <li class="bg-white p-4 rounded-xl shadow-sm border border-red-200 flex items-start gap-4">
+                        <span class="bg-red-600 text-white font-bold rounded-full w-10 h-10 flex items-center justify-center shrink-0 text-size-xl">4</span>
+                        <div>
+                            <strong>Troque suas Senhas:</strong> Assim que possível, mude a senha do seu e-mail e das suas redes sociais.
+                        </div>
+                    </li>
+                </ol>
+
+                <!-- Card Telefone Útil -->
+                <div class="bg-white p-6 rounded-xl border-2 border-amber-400 text-center space-y-2">
+                    <i class="fa-solid fa-phone-volume text-4xl text-amber-600" aria-hidden="true"></i>
+                    <h3 class="text-size-xl font-bold text-gray-900">Disque 190 (Polícia Militar)</h3>
+                    <p class="text-size-base text-gray-700">Em situações de emergência ou ameaça direta, ligue para a polícia.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé Limpo -->
+    <footer class="bg-blue-950 text-white text-center py-6 mt-12 border-t border-blue-800">
+        <div class="max-w-5xl mx-auto px-4 space-y-2">
+            <p class="text-size-lg font-semibold">Segurança Digital Acessível - Feito com carinho para a terceira idade 💙</p>
+            <p class="text-size-base text-gray-300">Compartilhe este site com seus amigos e familiares.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript da Aplicação -->
+    <script>
+        // --- 1. ACESSIBILIDADE E CONFIGURAÇÕES DE FONTE ---
+        let currentFontScale = 1;
+
+        function changeFontSize(delta) {
+            currentFontScale = Math.max(0.8, Math.min(1.5, currentFontScale + delta));
+            document.documentElement.style.setProperty('--font-scale', currentFontScale);
+        }
+
+        function toggleHighContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+
+        // --- 2. SÍNTESE DE VOZ (LEITOR DE ÁUDIO) ---
+        const synth = window.speechSynthesis;
+        const btnStopAudio = document.getElementById('btn-stop-audio');
+
+        function speakText(text) {
+            if (!synth) {
+                alert('A leitura de voz não é suportada neste navegador.');
+                return;
+            }
+
+            // Cancela falas anteriores
+            synth.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'pt-BR';
+            utterance.rate = 0.9; // Velocidade ligeiramente reduzida para clareza
+
+            utterance.onstart = () => {
+                btnStopAudio.classList.remove('hidden');
+            };
+
+            utterance.onend = () => {
+                btnStopAudio.classList.add('hidden');
+            };
+
+            utterance.onerror = () => {
+                btnStopAudio.classList.add('hidden');
+            };
+
+            synth.speak(utterance);
+        }
+
+        function stopSpeech() {
+            if (synth) {
+                synth.cancel();
+                btnStopAudio.classList.add('hidden');
+            }
+        }
+
+        function speakCard(button) {
+            const article = button.closest('article');
+            const title = article.querySelector('h3').innerText;
+            const content = article.querySelector('.card-content').innerText;
+            speakText(`${title}. ${content}`);
+        }
+
+        // --- 3. NAVEGAÇÃO DE ABAS ---
+        function switchTab(tabName) {
+            stopSpeech();
+            
+            // Ocultar todas as seções
+            document.getElementById('sec-dicas').classList.add('hidden');
+            document.getElementById('sec-simulador').classList.add('hidden');
+            document.getElementById('sec-sos').classList.add('hidden');
+
+            // Resetar estilos dos botões
+            const tabs = ['dicas', 'simulador', 'sos'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = "btn-tab btn-large bg-white text-blue-900 font-bold rounded-xl shadow border-2 border-blue-200 hover:bg-blue-50 flex items-center justify-center gap-3 transition";
+            });
+
+            // Mostrar a seção selecionada e destacar botão
+            document.getElementById(`sec-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.className = "btn-tab btn-large bg-blue-700 text-white font-bold rounded-xl shadow border-2 border-blue-800 flex items-center justify-center gap-3 transition";
+        }
+
+        // --- 4. SIMULADOR / QUIZ DE GOLPES ---
+        const quizQuestions = [
+            {
+                sender: "Número Desconhecido (+55 11 99999-0000)",
+                message: "Oi mãe, troquei de número e estou com um problema para pagar uma conta urgente hoje. Pode fazer um PIX de R$ 450 para mim? Depois te devolvo.",
+                isGolpe: true,
+                explanation: "Isso é um GOLPE muito comum! Os criminosos usam fotos de parentes para pedir dinheiro. Sempre ligue para o número antigo do seu familiar antes de fazer qualquer transferência."
+            },
+            {
+                sender: "Banco Oficial (Notificação)",
+                message: "Aviso do seu banco: Sua fatura mensal de cartão de crédito já está disponível para consulta no aplicativo oficial.",
+                isGolpe: false,
+                explanation: "Esta mensagem é SEGURA. Ela apenas avisa que a fatura está pronta e pede para você olhar no próprio aplicativo do banco, sem enviar links suspeitos nem pedir senhas."
+            },
+            {
+                sender: "SMS Correios",
+                message: "Sua encomenda está retida no centro de distribuição. Clique no link para pagar a taxa de liberação: www.correio-taxa-libera123.com",
+                isGolpe: true,
+                explanation: "Isso é um GOLPE! Os Correios não enviam links por SMS cobrando taxas por sites estranhos. Nunca clique nesses links."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+
+        function loadQuestion() {
+            const q = quizQuestions[currentQuestionIndex];
+            document.getElementById('quiz-progress').innerText = `Exemplo ${currentQuestionIndex + 1} de ${quizQuestions.length}`;
+            document.getElementById('quiz-sender').innerText = q.sender;
+            document.getElementById('quiz-message').innerText = `"${q.message}"`;
+            
+            // Ocultar feedback
+            const feedbackDiv = document.getElementById('quiz-feedback');
+            feedbackDiv.classList.add('hidden');
+        }
+
+        function answerQuiz(userThinksIsGolpe) {
+            const q = quizQuestions[currentQuestionIndex];
+            const feedbackDiv = document.getElementById('quiz-feedback');
+            const titleEl = document.getElementById('feedback-title');
+            const textEl = document.getElementById('feedback-text');
+
+            feedbackDiv.classList.remove('hidden');
+
+            if (userThinksIsGolpe === q.isGolpe) {
+                // Acertou
+                feedbackDiv.className = "p-6 rounded-xl text-left border-2 bg-emerald-50 border-emerald-500 text-emerald-950 space-y-3";
+                titleEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-2xl"></i> Parabéns! Você acertou!`;
+                textEl.innerText = q.explanation;
+                speakText(`Parabéns! Você acertou! ${q.explanation}`);
+            } else {
+                // Errou
+                feedbackDiv.className = "p-6 rounded-xl text-left border-2 bg-red-50 border-red-500 text-red-950 space-y-3";
+                titleEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-600 text-2xl"></i> Atenção! Não é bem assim.`;
+                textEl.innerText = q.explanation;
+                speakText(`Atenção! Não é bem assim. ${q.explanation}`);
+            }
+        }
+
+        function nextQuestion() {
+            stopSpeech();
+            currentQuestionIndex = (currentQuestionIndex + 1) % quizQuestions.length;
+            loadQuestion();
+        }
+
+        // Inicializar o quiz ao carregar a página
+        window.onload = function() {
+            loadQuestion();
+        };
+    </script>
+</body>
+</html>
